@@ -15,6 +15,7 @@ urlpatterns = [
     path('speedtest/download/', views.speedtest_download, name='speedtest_download'),
     path('speedtest/upload/', views.speedtest_upload, name='speedtest_upload'),
     path('speedtest/save/', views.speedtest_save, name='speedtest_save'),
+    path('speedtest/ip-info/', views.speedtest_ip_info, name='speedtest_ip_info'),
     path('speedtest/', views.speed_test_view, name='speed_test'),
     path('faq/', views.faq, name='faq'),
     re_path(r'^.*$', views.custom_404_view, name='custom_404'),

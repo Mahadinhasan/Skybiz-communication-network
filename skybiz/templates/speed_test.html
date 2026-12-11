@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Live Speed Test - Check Your Internet Speed | Skybiz{% endblock %}\n
+{% block title %}Live Speed Test - Check Your Internet Speed | Skybiz{% endblock %}
 {% block meta %}
 <meta name="description" content="Test your internet speed live with Skybiz. Check your ping, download, and upload speeds instantly.">
 <meta name="keywords" content="Speed test, check internet speed, bandwidth test, ping test">
@@ -9,152 +9,238 @@
 <meta property="og:description" content="Test your internet speed live with Skybiz. Check your ping, download, and upload speeds instantly.">
 {% endblock %}
 
-
 {% block content %}
-<section id="speedtest" class="py-20 relative">
-    <div class="absolute w-[40rem] h-[40rem] -top-40 -left-40 bg-brand-600/5 rounded-full blur-[120px] pointer-events-none"></div>
-    <div class="absolute w-[45rem] h-[45rem] bottom-10 right-0 bg-indigo-600/5 rounded-full blur-[140px] pointer-events-none"></div>
+<section id="speedtest" class="py-10 sm:py-16 lg:py-20 relative overflow-x-hidden">
+    <div class="absolute w-[28rem] h-[28rem] sm:w-[40rem] sm:h-[40rem] -top-32 -left-32 bg-brand-600/5 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute w-[30rem] h-[30rem] sm:w-[45rem] sm:h-[45rem] bottom-0 right-0 bg-indigo-600/5 rounded-full blur-[140px] pointer-events-none"></div>
 
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6 sm:space-y-8 lg:space-y-10">
+
         <!-- Header -->
-        <div class="text-center space-y-4">
-            <span class="inline-block bg-brand-600/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 font-extrabold text-xs tracking-widest px-4 py-1.5 rounded-full uppercase">
-                Network Diagnostics
+        <div class="text-center space-y-3 sm:space-y-4">
+            <span class="inline-flex items-center gap-1.5 bg-brand-600/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 font-extrabold text-[11px] sm:text-xs tracking-widest px-3.5 py-1.5 rounded-full uppercase">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Live Network Test
             </span>
-            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-800 dark:text-white">Internet Speed Test</h1>
-            <p class="text-slate-500 dark:text-slate-400 text-base max-w-xl mx-auto">
-                Measure your real-time download speed, upload throughput, and ping latency using our dedicated test server.
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-800 dark:text-white leading-tight">
+                Internet Speed Test
+            </h1>
+            <p class="text-slate-500 dark:text-slate-400 text-sm sm:text-base max-w-xl mx-auto px-2">
+                Check your real-time ping, download, and upload speed in one click from any device.
             </p>
         </div>
 
-        <!-- Speed Test Card -->
-        <div class="bg-white dark:bg-cardBgDark border border-slate-100 dark:border-slate-850 rounded-3xl shadow-2xl p-8 md:p-12 relative overflow-hidden">
+        <!-- Speed Test Card (Main Focus First on Mobile & Desktop) -->
+        <div class="bg-white dark:bg-cardBgDark border border-slate-100 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl p-5 sm:p-8 md:p-12 relative overflow-hidden">
             <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-600 via-indigo-600 to-indigo-800"></div>
 
             <!-- Before Test Screen -->
-            <div id="speedTestBox" class="py-8 space-y-8 text-center">
-                <div class="relative w-44 h-44 mx-auto flex items-center justify-center bg-brand-50 dark:bg-slate-800/30 border border-brand-100 dark:border-slate-800 rounded-full shadow-inner group">
-                    <div class="absolute inset-3 bg-gradient-to-tr from-brand-600 to-indigo-800 text-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
-                        <i class="fa-solid fa-gauge-high text-6xl"></i>
+            <div id="speedTestBox" class="py-6 sm:py-8 space-y-6 sm:space-y-8 text-center">
+                <div class="relative w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 mx-auto flex items-center justify-center bg-brand-50 dark:bg-slate-800/40 border border-brand-100 dark:border-slate-700 rounded-full shadow-inner group">
+                    <div class="absolute inset-2.5 sm:inset-3 bg-gradient-to-tr from-brand-600 to-indigo-800 text-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+                        <i class="fa-solid fa-gauge-high text-4xl sm:text-5xl md:text-6xl"></i>
                     </div>
                 </div>
-                <div class="space-y-2">
-                    <h3 class="text-2xl font-extrabold text-slate-800 dark:text-white">Connection Ready</h3>
-                    <p class="text-sm text-slate-400">Click below to begin the live latency, download, and upload analysis.</p>
+                <div class="space-y-2 max-w-md mx-auto">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-white">Ready to Test</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                        Tap the button below to measure your latency, download, and upload speeds in real time.
+                    </p>
                 </div>
                 <button id="startBtn" onclick="startSpeedTest()"
-                    class="bg-gradient-to-r from-brand-600 to-indigo-700 hover:from-brand-700 hover:to-indigo-800 text-white font-extrabold py-5 px-14 rounded-2xl text-xl transition-all shadow-xl shadow-brand-500/20 hover:shadow-brand-500/35 hover:-translate-y-0.5">
+                    class="w-full sm:w-auto bg-gradient-to-r from-brand-600 to-indigo-700 hover:from-brand-700 hover:to-indigo-800 active:scale-[0.99] text-white font-extrabold py-4 sm:py-5 px-8 sm:px-14 rounded-2xl text-base sm:text-xl transition-all shadow-xl shadow-brand-500/20 hover:shadow-brand-500/35 hover:-translate-y-0.5 cursor-pointer">
                     <i class="fa-solid fa-play mr-2"></i> Start Speed Test
                 </button>
+                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] sm:text-xs text-slate-400 font-medium pt-1">
+                    <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-satellite-dish text-sky-500"></i> Ping</span>
+                    <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-download text-brand-500"></i> Download</span>
+                    <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-upload text-indigo-500"></i> Upload</span>
+                </div>
             </div>
 
             <!-- Live Testing Screen -->
-            <div id="testingBox" class="hidden py-8 space-y-8 text-center">
-                <!-- Live Gauge Widget -->
-                <div class="relative w-64 h-64 mx-auto flex items-center justify-center">
+            <div id="testingBox" class="hidden py-4 sm:py-8 space-y-6 sm:space-y-8 text-center">
+                <div class="relative w-52 h-52 sm:w-64 sm:h-64 mx-auto flex items-center justify-center">
                     <svg class="w-full h-full transform -rotate-[220deg]" viewBox="0 0 200 200">
-                        <!-- Track Background (280 degrees arc) -->
                         <circle cx="100" cy="100" r="80" class="stroke-slate-100 dark:stroke-slate-800/80" stroke-width="12" fill="transparent" stroke-dasharray="502" stroke-dashoffset="120" stroke-linecap="round"/>
-                        <!-- Speed Active Arc -->
-                        <circle id="speedArc" cx="100" cy="100" r="80" class="stroke-brand-600 transition-all duration-150 ease-out" stroke-width="12" fill="transparent" stroke-dasharray="502" stroke-dashoffset="502" stroke-linecap="round"/>
+                        <circle id="speedArc" cx="100" cy="100" r="80" class="stroke-brand-600 transition-all duration-200 ease-out" stroke-width="12" fill="transparent" stroke-dasharray="502" stroke-dashoffset="502" stroke-linecap="round"/>
                     </svg>
-                    <!-- Text Display inside Gauge -->
-                    <div class="absolute inset-0 flex flex-col items-center justify-center pt-4">
-                        <span id="gaugeLabel" class="text-xs uppercase font-extrabold text-slate-400 tracking-widest">Ping</span>
-                        <div class="flex items-baseline mt-1">
-                            <span id="liveSpeed" class="text-5xl font-extrabold tracking-tight text-slate-800 dark:text-white">—</span>
-                        </div>
-                        <span id="gaugeUnit" class="text-xs font-bold text-slate-400 mt-0.5">ms</span>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center pt-3 sm:pt-4">
+                        <span id="gaugeLabel" class="text-[10px] sm:text-xs uppercase font-extrabold text-slate-400 tracking-widest">Ping</span>
+                        <span id="liveSpeed" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-800 dark:text-white mt-0.5 sm:mt-1 tabular-nums">—</span>
+                        <span id="gaugeUnit" class="text-[11px] sm:text-xs font-bold text-slate-400 mt-0.5">ms</span>
                     </div>
-                    <!-- Needle -->
-                    <div id="gaugeNeedle" class="absolute w-2 h-20 bg-gradient-to-t from-brand-600 to-indigo-800 rounded-full origin-bottom bottom-[50%] left-[calc(50%-4px)] transition-transform duration-150 ease-out" style="transform-origin: 50% 100%; transform: rotate(-130deg);"></div>
+                    <div id="gaugeNeedle" class="absolute w-1.5 sm:w-2 h-16 sm:h-20 bg-gradient-to-t from-brand-600 to-indigo-800 rounded-full bottom-[50%] left-[calc(50%-3px)] sm:left-[calc(50%-4px)] transition-transform duration-200 ease-out pointer-events-none" style="transform-origin:50% 100%;transform:rotate(-130deg)"></div>
                 </div>
 
-                <!-- Mini Cards Grid -->
-                <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto">
-                    <div class="bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-850 p-4 rounded-2xl" id="card-ping">
-                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Latency</p>
-                        <p id="livePing" class="text-2xl font-extrabold text-slate-700 dark:text-slate-200">—</p>
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-lg mx-auto">
+                    <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 p-3 sm:p-4 rounded-xl sm:rounded-2xl transition-all duration-200" id="card-ping">
+                        <p class="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Ping</p>
+                        <p id="livePing" class="text-lg sm:text-2xl font-extrabold text-slate-700 dark:text-slate-100 tabular-nums">—</p>
                         <span class="text-[9px] text-slate-400">ms</span>
                     </div>
-                    <div class="bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-850 p-4 rounded-2xl" id="card-download">
-                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Download</p>
-                        <p id="liveDownload" class="text-2xl font-extrabold text-slate-700 dark:text-slate-200">—</p>
+                    <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 p-3 sm:p-4 rounded-xl sm:rounded-2xl transition-all duration-200" id="card-download">
+                        <p class="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Download</p>
+                        <p id="liveDownload" class="text-lg sm:text-2xl font-extrabold text-slate-700 dark:text-slate-100 tabular-nums">—</p>
                         <span class="text-[9px] text-slate-400">Mbps</span>
                     </div>
-                    <div class="bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-850 p-4 rounded-2xl" id="card-upload">
-                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Upload</p>
-                        <p id="liveUpload" class="text-2xl font-extrabold text-slate-700 dark:text-slate-200">—</p>
+                    <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 p-3 sm:p-4 rounded-xl sm:rounded-2xl transition-all duration-200" id="card-upload">
+                        <p class="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Upload</p>
+                        <p id="liveUpload" class="text-lg sm:text-2xl font-extrabold text-slate-700 dark:text-slate-100 tabular-nums">—</p>
                         <span class="text-[9px] text-slate-400">Mbps</span>
                     </div>
                 </div>
 
-                <!-- Live Status message -->
-                <div class="space-y-3 max-w-lg mx-auto">
-                    <p id="phaseLabel" class="text-base font-semibold text-slate-700 dark:text-slate-200">Initializing connection...</p>
-                    <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden shadow-inner">
-                        <div id="progressFill" class="h-full bg-gradient-to-r from-brand-500 via-indigo-600 to-indigo-800 rounded-full transition-all duration-300" style="width: 0%"></div>
+                <div class="space-y-2.5 sm:space-y-3 max-w-lg mx-auto">
+                    <p id="phaseLabel" class="text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-200">Initializing connection...</p>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden shadow-inner">
+                        <div id="progressFill" class="h-full bg-gradient-to-r from-brand-500 via-indigo-600 to-indigo-800 rounded-full transition-all duration-300" style="width:0%"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Complete Results Screen -->
-            <div id="resultBox" class="hidden py-4 space-y-8 text-center">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                    <div class="bg-gradient-to-br from-brand-600 to-indigo-800 p-6 rounded-2xl text-white shadow-xl relative overflow-hidden">
-                        <div class="absolute -right-6 -bottom-6 w-20 h-20 bg-white/5 rounded-full blur-md"></div>
-                        <i class="fa-solid fa-download text-brand-200 text-xl mb-2 block"></i>
-                        <p class="text-xs uppercase font-extrabold text-brand-200 tracking-wider">Download Speed</p>
-                        <p id="downloadResult" class="text-4xl md:text-5xl font-extrabold tracking-tight mt-2">0</p>
+            <!-- Results Screen -->
+            <div id="resultBox" class="hidden py-2 sm:py-4 space-y-6 sm:space-y-8 text-center">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="bg-gradient-to-br from-brand-600 to-indigo-800 p-5 sm:p-6 rounded-2xl text-white shadow-lg relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 w-20 h-20 bg-white/10 rounded-full blur-md"></div>
+                        <i class="fa-solid fa-download text-brand-200 text-lg sm:text-xl mb-1.5 sm:mb-2 block"></i>
+                        <p class="text-[11px] sm:text-xs uppercase font-extrabold text-brand-200 tracking-wider">Download Speed</p>
+                        <p id="downloadResult" class="text-4xl md:text-5xl font-extrabold tracking-tight mt-1.5 tabular-nums">0</p>
                         <p class="text-xs font-semibold text-brand-200 mt-1">Mbps</p>
                     </div>
-                    <div class="bg-gradient-to-br from-indigo-500 to-indigo-700 p-6 rounded-2xl text-white shadow-xl relative overflow-hidden">
-                        <div class="absolute -right-6 -bottom-6 w-20 h-20 bg-white/5 rounded-full blur-md"></div>
-                        <i class="fa-solid fa-upload text-indigo-200 text-xl mb-2 block"></i>
-                        <p class="text-xs uppercase font-extrabold text-indigo-200 tracking-wider">Upload Speed</p>
-                        <p id="uploadResult" class="text-4xl md:text-5xl font-extrabold tracking-tight mt-2">0</p>
+                    <div class="bg-gradient-to-br from-indigo-500 to-indigo-700 p-5 sm:p-6 rounded-2xl text-white shadow-lg relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 w-20 h-20 bg-white/10 rounded-full blur-md"></div>
+                        <i class="fa-solid fa-upload text-indigo-200 text-lg sm:text-xl mb-1.5 sm:mb-2 block"></i>
+                        <p class="text-[11px] sm:text-xs uppercase font-extrabold text-indigo-200 tracking-wider">Upload Speed</p>
+                        <p id="uploadResult" class="text-4xl md:text-5xl font-extrabold tracking-tight mt-1.5 tabular-nums">0</p>
                         <p class="text-xs font-semibold text-indigo-200 mt-1">Mbps</p>
                     </div>
-                    <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-2xl text-white shadow-xl relative overflow-hidden border border-slate-700">
+                    <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-5 sm:p-6 rounded-2xl text-white shadow-lg relative overflow-hidden border border-slate-700">
                         <div class="absolute -right-6 -bottom-6 w-20 h-20 bg-white/5 rounded-full blur-md"></div>
-                        <i class="fa-solid fa-satellite-dish text-slate-400 text-xl mb-2 block"></i>
-                        <p class="text-xs uppercase font-extrabold text-slate-400 tracking-wider">Ping Latency</p>
-                        <p id="pingResult" class="text-4xl md:text-5xl font-extrabold tracking-tight mt-2">0</p>
+                        <i class="fa-solid fa-satellite-dish text-slate-400 text-lg sm:text-xl mb-1.5 sm:mb-2 block"></i>
+                        <p class="text-[11px] sm:text-xs uppercase font-extrabold text-slate-400 tracking-wider">Ping Latency</p>
+                        <p id="pingResult" class="text-4xl md:text-5xl font-extrabold tracking-tight mt-1.5 tabular-nums">0</p>
                         <p class="text-xs font-semibold text-slate-400 mt-1">ms</p>
                     </div>
                 </div>
 
-                <!-- Speed rating badge -->
-                <div id="speedRating" class="py-3 px-6 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-850 rounded-2xl inline-flex items-center gap-2">
+                <div id="speedRating" class="py-3 px-4 sm:px-6 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl inline-flex flex-wrap items-center justify-center gap-2 max-w-full">
                     <i class="fa-solid fa-circle-check text-emerald-500"></i>
-                    <span class="text-sm font-semibold text-slate-600 dark:text-slate-300">Test complete — results saved</span>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">Test complete — results saved</span>
                 </div>
 
-                <div class="pt-2">
-                    <button onclick="resetSpeedTest()"
-                        class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-extrabold py-3.5 px-10 rounded-xl text-base transition-all">
+                <div class="pt-1">
+                    <button onclick="resetSpeedTest()" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-extrabold py-3.5 px-10 rounded-xl text-sm sm:text-base transition-all cursor-pointer">
                         <i class="fa-solid fa-rotate-right mr-2"></i> Test Again
                     </button>
                 </div>
             </div>
         </div>
 
+        <!-- IP / Network Info Panel -->
+        <div id="ipInfoPanel" class="bg-white dark:bg-cardBgDark border border-slate-100 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-md p-4 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-brand-500"></i> Your Network Details
+                </h2>
+                <span class="text-[10px] sm:text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 px-2.5 py-1 rounded-full">
+                    Auto-detected
+                </span>
+            </div>
+
+            <!-- Skeleton while loading -->
+            <div id="ipSkeleton" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 animate-pulse">
+                <div class="h-16 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+                <div class="h-16 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+                <div class="h-16 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+                <div class="h-16 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+                <div class="h-16 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+                <div class="h-16 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+            </div>
+
+            <!-- IP Info Grid -->
+            <div id="ipInfo" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 rounded-xl p-3.5">
+                    <span id="ipFlag" class="text-2xl leading-none flex-shrink-0">🌐</span>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">Public IP Address</p>
+                        <p id="ipAddress" class="text-sm font-extrabold text-slate-800 dark:text-white font-mono tracking-wide truncate">—</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 rounded-xl p-3.5">
+                    <span class="w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center text-amber-500 flex-shrink-0">
+                        <i class="fa-solid fa-microchip text-sm"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">Device MAC Address</p>
+                        <p id="deviceMac" class="text-xs font-semibold text-amber-600 dark:text-amber-400 truncate" title="Browsers block direct access to hardware MAC addresses for privacy and security.">Blocked by browser</p>
+                        <p id="deviceInfo" class="text-[10px] text-slate-400 truncate">—</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 rounded-xl p-3.5">
+                    <span class="w-9 h-9 rounded-lg bg-brand-50 dark:bg-brand-900/20 flex items-center justify-center text-brand-500 flex-shrink-0">
+                        <i class="fa-solid fa-earth-asia text-sm"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">Country</p>
+                        <p id="ipCountry" class="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">—</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 rounded-xl p-3.5">
+                    <span class="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 flex items-center justify-center text-indigo-500 flex-shrink-0">
+                        <i class="fa-solid fa-location-dot text-sm"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">Area</p>
+                        <p id="ipArea" class="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">—</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 rounded-xl p-3.5">
+                    <span class="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center text-emerald-500 flex-shrink-0">
+                        <i class="fa-solid fa-tower-broadcast text-sm"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">Provider (ISP)</p>
+                        <p id="ipISP" class="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">—</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 rounded-xl p-3.5">
+                    <span class="w-9 h-9 rounded-lg bg-sky-50 dark:bg-sky-900/20 flex items-center justify-center text-sky-500 flex-shrink-0">
+                        <i class="fa-solid fa-satellite-dish text-sm"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">Ping</p>
+                        <p id="infoPing" class="text-sm font-extrabold text-slate-800 dark:text-white font-mono tabular-nums">—</p>
+                    </div>
+                </div>
+            </div>
+
+            <p id="ipError" class="hidden text-xs text-slate-400 italic mt-2">Could not fetch IP info — check your connection.</p>
+        </div>
+
         <!-- Info cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white dark:bg-cardBgDark border border-slate-100 dark:border-slate-850 p-6 rounded-2xl shadow-md">
-                <div class="text-2xl text-brand-600 mb-3"><i class="fa-solid fa-download"></i></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div class="bg-white dark:bg-cardBgDark border border-slate-100 dark:border-slate-800 p-5 sm:p-6 rounded-2xl shadow-md">
+                <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400 flex items-center justify-center text-lg mb-3">
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                </div>
                 <h3 class="font-bold text-slate-800 dark:text-white text-sm mb-1">Download Test</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">Measures real data transferred from our local server to your device using streaming. Numbers update live as data arrives.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Streams real-time data from Cloudflare's edge server (with local server fallback) for accurate ISP download speeds.</p>
             </div>
-            <div class="bg-white dark:bg-cardBgDark border border-slate-100 dark:border-slate-850 p-6 rounded-2xl shadow-md">
-                <div class="text-2xl text-indigo-500 mb-3"><i class="fa-solid fa-upload"></i></div>
+            <div class="bg-white dark:bg-cardBgDark border border-slate-100 dark:border-slate-800 p-5 sm:p-6 rounded-2xl shadow-md">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg mb-3">
+                    <i class="fa-solid fa-upload"></i>
+                </div>
                 <h3 class="font-bold text-slate-800 dark:text-white text-sm mb-1">Upload Test</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">Measures data sent from your device to our server. Progress events fire live, showing real-time throughput numbers.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Uploads 2 MB of random data via Cloudflare (with local fallback) using smoothed real-time XHR progress events.</p>
             </div>
-            <div class="bg-white dark:bg-cardBgDark border border-slate-100 dark:border-slate-850 p-6 rounded-2xl shadow-md">
-                <div class="text-2xl text-emerald-500 mb-3"><i class="fa-solid fa-satellite-dish"></i></div>
+            <div class="bg-white dark:bg-cardBgDark border border-slate-100 dark:border-slate-800 p-5 sm:p-6 rounded-2xl shadow-md">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg mb-3">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                </div>
                 <h3 class="font-bold text-slate-800 dark:text-white text-sm mb-1">Ping / Latency</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">5 round-trip packets to our server, averaged to give you an accurate network latency reading in milliseconds.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Runs 6 high-resolution round-trip checks, trims outliers, and averages the result for a reliable ms reading.</p>
             </div>
         </div>
     </div>
@@ -163,162 +249,398 @@
 
 {% block scripts %}
 <script>
-// ─── Constants ────────────────────────────────────────────────────────────────
+// ══════════════════════════════════════════════════════════════════
+//  CONFIG
+// ══════════════════════════════════════════════════════════════════
 const PING_URL     = "{% url 'speedtest_ping' %}";
 const DOWNLOAD_URL = "{% url 'speedtest_download' %}";
 const UPLOAD_URL   = "{% url 'speedtest_upload' %}";
 const SAVE_URL     = "{% url 'speedtest_save' %}";
+const IP_INFO_URL  = "{% url 'speedtest_ip_info' %}";
 const CSRF_TOKEN   = "{{ csrf_token }}";
-const MAX_SPEED    = 100; // reference max for gauge scaling
 
-// ─── Gauge updater ────────────────────────────────────────────────────────────
-function updateGauge(val, phase) {
-    const speedArc   = document.getElementById('speedArc');
-    const needle     = document.getElementById('gaugeNeedle');
-    const liveSpeed  = document.getElementById('liveSpeed');
-    const gaugeLabel = document.getElementById('gaugeLabel');
-    const gaugeUnit  = document.getElementById('gaugeUnit');
-    if (!speedArc || !liveSpeed) return;
+// Cloudflare edge endpoints (CORS-enabled) traverse the user's real ISP link.
+// Local Django endpoints act as automatic fallbacks when CDN is unreachable.
+const CF_DOWNLOAD = 'https://speed.cloudflare.com/__down?bytes=25000000';
+const CF_UPLOAD   = 'https://speed.cloudflare.com/__up';
+const CF_PING     = 'https://speed.cloudflare.com/__down?bytes=0';
+const IP_PUBLIC_FALLBACK = 'https://ipwho.is/';
 
-    // Needle angle: -130deg (0) → +130deg (max)
-    const ratio  = Math.min(1, val / MAX_SPEED);
-    const angle  = -130 + ratio * 260;
-    if (needle) needle.style.transform = `rotate(${angle}deg)`;
+const MAX_DL_MBPS = 500;
+const MAX_PING_MS = 300;
+const DOWNLOAD_TIME_BUDGET_MS = 8000;
 
-    // Arc: total stroke is 502, 120 is the "gap". Active portion = ratio × (502-120)
-    const offset = 502 - ratio * 382;
-    speedArc.style.strokeDashoffset = offset;
+// ══════════════════════════════════════════════════════════════════
+//  DEVICE INFO & IP / GEOLOCATION  (runs immediately on page load)
+// ══════════════════════════════════════════════════════════════════
+const FLAG = {
+  AF:'🇦🇫',AL:'🇦🇱',DZ:'🇩🇿',AR:'🇦🇷',AU:'🇦🇺',AT:'🇦🇹',AZ:'🇦🇿',BD:'🇧🇩',
+  BE:'🇧🇪',BR:'🇧🇷',CA:'🇨🇦',CN:'🇨🇳',CO:'🇨🇴',HR:'🇭🇷',CZ:'🇨🇿',DK:'🇩🇰',
+  EG:'🇪🇬',FI:'🇫🇮',FR:'🇫🇷',DE:'🇩🇪',GH:'🇬🇭',GR:'🇬🇷',HK:'🇭🇰',HU:'🇭🇺',
+  IN:'🇮🇳',ID:'🇮🇩',IR:'🇮🇷',IQ:'🇮🇶',IE:'🇮🇪',IL:'🇮🇱',IT:'🇮🇹',JP:'🇯🇵',
+  JO:'🇯🇴',KZ:'🇰🇿',KE:'🇰🇪',KR:'🇰🇷',KW:'🇰🇼',LB:'🇱🇧',MY:'🇲🇾',MX:'🇲🇽',
+  MA:'🇲🇦',MM:'🇲🇲',NP:'🇳🇵',NL:'🇳🇱',NZ:'🇳🇿',NG:'🇳🇬',NO:'🇳🇴',PK:'🇵🇰',
+  PH:'🇵🇭',PL:'🇵🇱',PT:'🇵🇹',QA:'🇶🇦',RO:'🇷🇴',RU:'🇷🇺',SA:'🇸🇦',SG:'🇸🇬',
+  ZA:'🇿🇦',ES:'🇪🇸',LK:'🇱🇰',SE:'🇸🇪',CH:'🇨🇭',TW:'🇹🇼',TH:'🇹🇭',TN:'🇹🇳',
+  TR:'🇹🇷',UA:'🇺🇦',AE:'🇦🇪',GB:'🇬🇧',US:'🇺🇸',UZ:'🇺🇿',VN:'🇻🇳',YE:'🇾🇪',
+};
 
-    liveSpeed.textContent = val.toFixed(1);
+function detectDeviceSummary() {
+    const ua = navigator.userAgent || '';
+    let os = 'Unknown OS';
+    if (/Windows NT/i.test(ua)) os = 'Windows';
+    else if (/Android/i.test(ua)) os = 'Android';
+    else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+    else if (/Mac OS X/i.test(ua)) os = 'macOS';
+    else if (/Linux/i.test(ua)) os = 'Linux';
 
-    const labels = { ping: ['Ping', 'ms'], download: ['Downloading', 'Mbps'], upload: ['Uploading', 'Mbps'] };
-    if (phase && labels[phase]) {
-        gaugeLabel.textContent = labels[phase][0];
-        gaugeUnit.textContent  = labels[phase][1];
+    let browser = 'Browser';
+    if (/Edg\//i.test(ua)) browser = 'Edge';
+    else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+    else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+    else if (/Safari\//i.test(ua)) browser = 'Safari';
+
+    return `${os} · ${browser}`;
+}
+
+function setInfoPing(ms) {
+    const el = document.getElementById('infoPing');
+    if (el) el.textContent = ms === null ? '—' : `${Math.round(ms)} ms`;
+}
+
+function populateIPPanel(d) {
+    document.getElementById('ipSkeleton').classList.add('hidden');
+    document.getElementById('ipError').classList.add('hidden');
+    document.getElementById('ipInfo').classList.remove('hidden');
+
+    const cc = (d.country_code || '').toUpperCase();
+    document.getElementById('ipFlag').textContent    = FLAG[cc] || '🌐';
+    document.getElementById('ipAddress').textContent = d.ip || '—';
+    document.getElementById('ipCountry').textContent = d.country || '—';
+    document.getElementById('ipArea').textContent    = [d.city, d.region_name].filter(Boolean).join(', ') || '—';
+    document.getElementById('ipISP').textContent     = d.isp || d.org || '—';
+    document.getElementById('deviceInfo').textContent = detectDeviceSummary();
+}
+
+async function fetchPublicIPFallback() {
+    const res = await fetch(IP_PUBLIC_FALLBACK, { cache: 'no-store' });
+    if (!res.ok) throw new Error('ipwho.is HTTP ' + res.status);
+    const j = await res.json();
+    if (j.success === false) throw new Error(j.message || 'ip lookup failed');
+    return {
+        ip: j.ip,
+        country: j.country,
+        country_code: j.country_code,
+        region_name: j.region,
+        city: j.city,
+        isp: (j.connection && (j.connection.isp || j.connection.org)) || j.isp || '',
+        org: (j.connection && j.connection.org) || '',
+    };
+}
+
+async function quickInitialPing() {
+    try {
+        const t0 = performance.now();
+        const res = await fetch(PING_URL + '?r=' + Math.random(), { cache: 'no-store' });
+        if (res.ok) setInfoPing(performance.now() - t0);
+    } catch (_) {}
+}
+
+(async function loadIPInfo() {
+    document.getElementById('deviceInfo').textContent = detectDeviceSummary();
+    quickInitialPing();
+    try {
+        const res = await fetch(IP_INFO_URL, { cache: 'no-store' });
+        const d = await res.json();
+        if (d.success && d.country_code && d.country_code !== 'LO') {
+            populateIPPanel(d);
+            return;
+        }
+        // On localhost/private network, fetch real public IP info directly from the browser
+        try {
+            const pub = await fetchPublicIPFallback();
+            populateIPPanel(pub);
+        } catch (_) {
+            if (d.success) populateIPPanel(d);
+            else throw new Error('fail');
+        }
+    } catch {
+        try {
+            const pub = await fetchPublicIPFallback();
+            populateIPPanel(pub);
+        } catch {
+            document.getElementById('ipSkeleton').classList.add('hidden');
+            document.getElementById('ipError').classList.remove('hidden');
+        }
     }
+})();
+
+// ══════════════════════════════════════════════════════════════════
+//  GAUGE
+// ══════════════════════════════════════════════════════════════════
+function updateGauge(val, phase) {
+    const arc    = document.getElementById('speedArc');
+    const needle = document.getElementById('gaugeNeedle');
+    const speed  = document.getElementById('liveSpeed');
+    const label  = document.getElementById('gaugeLabel');
+    const unit   = document.getElementById('gaugeUnit');
+    if (!arc || !speed) return;
+
+    const max    = phase === 'ping' ? MAX_PING_MS : MAX_DL_MBPS;
+    const ratio  = Math.min(1, Math.max(0, val / max));
+    if (needle) needle.style.transform = `rotate(${-130 + ratio * 260}deg)`;
+    arc.style.strokeDashoffset = 502 - ratio * 382;
+    speed.textContent = phase === 'ping' ? Math.round(val) : val.toFixed(1);
+
+    const lbls = { ping:['Ping','ms'], download:['Downloading','Mbps'], upload:['Uploading','Mbps'] };
+    if (phase && lbls[phase]) { label.textContent = lbls[phase][0]; unit.textContent = lbls[phase][1]; }
 }
 
-// ─── Progress bar + phase label ───────────────────────────────────────────────
-function setPhase(label, pct) {
-    const ph = document.getElementById('phaseLabel');
-    const pf = document.getElementById('progressFill');
-    if (ph) ph.textContent   = label;
-    if (pf) pf.style.width   = Math.min(100, pct) + '%';
+function setPhase(txt, pct) {
+    const p = document.getElementById('phaseLabel'), f = document.getElementById('progressFill');
+    if (p) p.textContent = txt;
+    if (f) f.style.width = Math.min(100, Math.max(0, pct)) + '%';
 }
 
-// ─── Highlight mini-card ──────────────────────────────────────────────────────
 function highlightCard(id) {
     ['card-ping','card-download','card-upload'].forEach(cid => {
         const el = document.getElementById(cid);
         if (!el) return;
-        if (cid === id) {
-            el.classList.add('border-brand-500','ring-2','ring-brand-500/10');
-        } else {
-            el.classList.remove('border-brand-500','ring-2','ring-brand-500/10');
-        }
+        el.classList.toggle('ring-2',       cid === id);
+        el.classList.toggle('ring-brand-500/30', cid === id);
+        el.classList.toggle('border-brand-400',  cid === id);
     });
 }
 
-// ─── 1. Ping ──────────────────────────────────────────────────────────────────
+// ══════════════════════════════════════════════════════════════════
+//  1. PING  (high-resolution performance.now, CDN or local server)
+// ══════════════════════════════════════════════════════════════════
+async function singlePing(url) {
+    const t0 = performance.now();
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Ping check failed (HTTP ' + res.status + ')');
+    await res.text();
+    return performance.now() - t0;
+}
+
 async function measurePing() {
     highlightCard('card-ping');
+    let pingTarget = CF_PING;
+    try {
+        await singlePing(pingTarget + '&r=' + Math.random());
+    } catch (_) {
+        pingTarget = PING_URL;
+    }
+
     const times = [];
-    for (let i = 0; i < 5; i++) {
-        const t = Date.now();
-        await fetch(PING_URL + '?r=' + Math.random(), { cache: 'no-store' });
-        const rtt = Date.now() - t;
+    const total = 6;
+    for (let i = 0; i < total; i++) {
+        const sep = pingTarget.includes('?') ? '&' : '?';
+        const rtt = await singlePing(pingTarget + sep + 'r=' + Math.random());
         times.push(rtt);
+        const rounded = Math.round(rtt);
         updateGauge(rtt, 'ping');
-        document.getElementById('livePing').textContent = rtt;
-        setPhase(`Measuring latency… (${i+1}/5)`, 5 + i * 3);
+        document.getElementById('livePing').textContent = rounded;
+        setInfoPing(rounded);
+        setPhase(`Measuring latency… (${i+1}/${total})`, 4 + i * 2.5);
         await new Promise(r => setTimeout(r, 120));
     }
-    return Math.round(times.reduce((a, b) => a + b) / times.length);
+    // Trim outliers: drop highest and lowest
+    times.sort((a, b) => a - b);
+    const trimmed = times.length >= 5 ? times.slice(1, -1) : times;
+    const avgPing = Math.round(trimmed.reduce((a, b) => a + b, 0) / trimmed.length);
+    setInfoPing(avgPing);
+    return avgPing;
 }
 
-// ─── 2. Download — streaming reader for real-time updates ─────────────────────
+// ══════════════════════════════════════════════════════════════════
+//  2. DOWNLOAD  (real-time sliding window + time-boxed, CDN + fallback)
+// ══════════════════════════════════════════════════════════════════
+async function streamDownload(url, sourceLabel, fallbackBytes) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), DOWNLOAD_TIME_BUDGET_MS);
+    const startTime = performance.now();
+    let totalBytes  = 0;
+    let smoothedMbps = 0;
+    let windowStart = startTime;
+    let windowBytes = 0;
+
+    try {
+        const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
+        if (!res.ok) throw new Error(sourceLabel + ' returned HTTP ' + res.status);
+
+        const contentLength = parseInt(res.headers.get('Content-Length') || String(fallbackBytes), 10);
+
+        if (res.body && typeof res.body.getReader === 'function') {
+            const reader = res.body.getReader();
+            let lastTick = 0;
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                totalBytes += value.length;
+                windowBytes += value.length;
+
+                const now     = performance.now();
+                const winSec  = (now - windowStart) / 1000;
+                const elapsed = (now - startTime) / 1000;
+
+                if (winSec >= 0.12 && now - lastTick >= 80) {
+                    lastTick = now;
+                    const instMbps = (windowBytes * 8) / (winSec * 1e6);
+                    smoothedMbps = smoothedMbps === 0 ? instMbps : (smoothedMbps * 0.6 + instMbps * 0.4);
+                    windowStart = now;
+                    windowBytes = 0;
+
+                    const timePct = Math.min(100, (elapsed / (DOWNLOAD_TIME_BUDGET_MS / 1000)) * 100);
+                    const sizePct = Math.min(100, (totalBytes / contentLength) * 100);
+                    const pct = Math.round(Math.max(timePct, sizePct));
+                    updateGauge(smoothedMbps, 'download');
+                    document.getElementById('liveDownload').textContent = smoothedMbps.toFixed(1);
+                    setPhase(`Downloading from ${sourceLabel}… ${pct}%`, 20 + pct * 0.45);
+                }
+            }
+        } else {
+            setPhase(`Downloading from ${sourceLabel}…`, 35);
+            const blob = await res.blob();
+            totalBytes = blob.size;
+        }
+    } catch (err) {
+        if (err.name !== 'AbortError' || totalBytes <= 0) throw err;
+    } finally {
+        clearTimeout(timer);
+    }
+
+    if (totalBytes <= 0) throw new Error(sourceLabel + ' returned empty data');
+    const elapsed = Math.max((performance.now() - startTime) / 1000, 0.001);
+    const mbps = parseFloat(((totalBytes * 8) / (elapsed * 1e6)).toFixed(2));
+    updateGauge(mbps, 'download');
+    document.getElementById('liveDownload').textContent = mbps.toFixed(1);
+    setPhase('Download complete', 65);
+    return mbps;
+}
+
 async function measureDownload() {
     highlightCard('card-download');
-    setPhase('Connecting to download server…', 20);
+    setPhase('Connecting to Cloudflare CDN…', 20);
 
-    const startTime = Date.now();
-    let loaded = 0;
-
-    const response = await fetch(DOWNLOAD_URL + '?t=' + Date.now(), { cache: 'no-store' });
-    const reader   = response.body.getReader();
-    const contentLength = parseInt(response.headers.get('Content-Length') || '5242880');
-
-    while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        loaded += value.length;
-
-        const elapsed = (Date.now() - startTime) / 1000;
-        if (elapsed > 0.1) {
-            const speedMbps = (loaded * 8) / (elapsed * 1e6);
-            const pct       = Math.min(100, Math.round((loaded / contentLength) * 100));
-            updateGauge(speedMbps, 'download');
-            document.getElementById('liveDownload').textContent = speedMbps.toFixed(1);
-            setPhase(`Downloading… ${pct}%`, 20 + pct * 0.45);
-        }
+    try {
+        return await streamDownload(CF_DOWNLOAD + '&r=' + Math.random(), 'Cloudflare CDN', 25000000);
+    } catch (cfErr) {
+        console.warn('Cloudflare CDN download failed, falling back to local server:', cfErr);
+        setPhase('CDN unavailable — switching to local server…', 20);
+        return await streamDownload(DOWNLOAD_URL + '?r=' + Math.random(), 'local server', 10 * 1024 * 1024);
     }
-
-    const totalElapsed = (Date.now() - startTime) / 1000;
-    return parseFloat(((loaded * 8) / (totalElapsed * 1e6)).toFixed(2));
 }
 
-// ─── 3. Upload — XHR progress events for real-time updates ────────────────────
-async function measureUpload() {
-    highlightCard('card-upload');
-    setPhase('Preparing upload data…', 68);
-
-    const dataSize = 3 * 1024 * 1024; // 3 MB
-    const data     = new Uint8Array(dataSize);
-    // Random-fill in chunks of 65536 bytes to comply with Web Crypto API constraints
-    const chunkSize = 65536;
-    for (let i = 0; i < dataSize; i += chunkSize) {
-        const slice = data.subarray(i, i + chunkSize);
-        crypto.getRandomValues(slice);
-    }
-
+// ══════════════════════════════════════════════════════════════════
+//  3. UPLOAD  (real-time XHR progress, Cloudflare CDN + local fallback)
+// ══════════════════════════════════════════════════════════════════
+function sendUploadXHR(url, buf, label, includeCsrf) {
     return new Promise((resolve, reject) => {
-        const xhr       = new XMLHttpRequest();
-        const startTime = Date.now();
+        const xhr = new XMLHttpRequest();
+        const t0  = performance.now();
+        let lastTime = t0;
+        let lastLoaded = 0;
+        let smoothedMbps = 0;
 
-        xhr.upload.addEventListener('progress', (e) => {
-            if (e.lengthComputable) {
-                const elapsed = (Date.now() - startTime) / 1000;
-                const speed   = elapsed > 0 ? (e.loaded * 8) / (elapsed * 1e6) : 0;
-                const pct     = Math.round((e.loaded / e.total) * 100);
-                updateGauge(speed, 'upload');
-                document.getElementById('liveUpload').textContent = speed.toFixed(1);
-                setPhase(`Uploading… ${pct}%`, 68 + pct * 0.28);
+        xhr.upload.addEventListener('progress', e => {
+            if (!e.lengthComputable) return;
+            const now = performance.now();
+            const dt = (now - lastTime) / 1000;
+            if (dt >= 0.08) {
+                const instMbps = ((e.loaded - lastLoaded) * 8) / (dt * 1e6);
+                smoothedMbps = smoothedMbps === 0 ? instMbps : (smoothedMbps * 0.6 + instMbps * 0.4);
+                lastTime = now;
+                lastLoaded = e.loaded;
+                updateGauge(smoothedMbps, 'upload');
+                document.getElementById('liveUpload').textContent = smoothedMbps.toFixed(1);
             }
+            const pct = Math.round(e.loaded / e.total * 100);
+            setPhase(`Uploading to ${label}… ${pct}%`, 68 + pct * 0.28);
         });
 
         xhr.onload = () => {
-            const elapsed = (Date.now() - startTime) / 1000;
-            resolve(parseFloat(((dataSize * 8) / (elapsed * 1e6)).toFixed(2)));
+            if (xhr.status >= 200 && xhr.status < 300) {
+                const elapsed = Math.max((performance.now() - t0) / 1000, 0.001);
+                const mbps = parseFloat(((buf.byteLength * 8) / (elapsed * 1e6)).toFixed(2));
+                updateGauge(mbps, 'upload');
+                document.getElementById('liveUpload').textContent = mbps.toFixed(1);
+                resolve(mbps);
+            } else {
+                reject(new Error(`Upload to ${label} failed: HTTP ${xhr.status}`));
+            }
         };
-        xhr.onerror = () => reject(new Error('Upload XHR failed'));
+        xhr.onerror   = () => reject(new Error(`Upload network error (${label})`));
+        xhr.ontimeout = () => reject(new Error(`Upload timed out (${label})`));
+        xhr.timeout   = 30000;
 
-        xhr.open('POST', UPLOAD_URL);
-        xhr.setRequestHeader('X-CSRFToken', CSRF_TOKEN);
-        xhr.send(data.buffer);
+        xhr.open('POST', url);
+        xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+        if (includeCsrf) xhr.setRequestHeader('X-CSRFToken', CSRF_TOKEN);
+        xhr.send(buf.buffer);
     });
 }
 
-// ─── Speed quality helper ─────────────────────────────────────────────────────
-function speedRating(dlMbps) {
-    if (dlMbps >= 100)  return { icon: 'fa-rocket',      color: 'text-emerald-500', label: 'Excellent — Gigabit class connection' };
-    if (dlMbps >= 50)   return { icon: 'fa-bolt',        color: 'text-brand-500',   label: 'Great — Suitable for 4K streaming & gaming' };
-    if (dlMbps >= 20)   return { icon: 'fa-thumbs-up',   color: 'text-indigo-500',  label: 'Good — Comfortable for HD streaming & calls' };
-    if (dlMbps >= 5)    return { icon: 'fa-circle-info', color: 'text-amber-500',   label: 'Fair — Adequate for browsing & SD video' };
-    return               { icon: 'fa-triangle-exclamation', color: 'text-red-500',  label: 'Slow — Consider upgrading your plan' };
+async function measureUpload() {
+    highlightCard('card-upload');
+    setPhase('Generating upload payload…', 68);
+
+    const size = 2 * 1024 * 1024; // 2 MB
+    const buf  = new Uint8Array(size);
+    for (let i = 0; i < size; i += 65536) {
+        crypto.getRandomValues(buf.subarray(i, Math.min(i + 65536, size)));
+    }
+
+    try {
+        return await sendUploadXHR(CF_UPLOAD, buf, 'Cloudflare CDN', false);
+    } catch (cfErr) {
+        console.warn('Cloudflare upload failed, falling back to local server:', cfErr);
+        setPhase('CDN unavailable — uploading to local server…', 68);
+        return await sendUploadXHR(UPLOAD_URL, buf, 'local server', true);
+    }
 }
 
-// ─── Main orchestrator ────────────────────────────────────────────────────────
+// ══════════════════════════════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════════════════════════════
+function speedRating(dl) {
+    if (dl >= 200) return { icon:'fa-rocket',              color:'text-emerald-400', label:'Ultra Fast — Gigabit+ class connection' };
+    if (dl >= 100) return { icon:'fa-rocket',              color:'text-emerald-500', label:'Excellent — Gigabit class connection' };
+    if (dl >= 50)  return { icon:'fa-bolt',                color:'text-brand-500',   label:'Great — Ideal for 4K streaming & gaming' };
+    if (dl >= 20)  return { icon:'fa-thumbs-up',           color:'text-indigo-500',  label:'Good — Comfortable for HD streaming & calls' };
+    if (dl >= 5)   return { icon:'fa-circle-info',         color:'text-amber-500',   label:'Fair — Adequate for browsing & SD video' };
+    return           { icon:'fa-triangle-exclamation',     color:'text-red-500',     label:'Slow — Consider upgrading your plan' };
+}
+
+function showError(msg) {
+    document.getElementById('testingBox').classList.add('hidden');
+    document.getElementById('resultBox').classList.add('hidden');
+    const box = document.getElementById('speedTestBox');
+    box.classList.remove('hidden');
+    let b = document.getElementById('speedtest-error-banner');
+    if (!b) {
+        b = document.createElement('div');
+        b.id = 'speedtest-error-banner';
+        b.className = 'mt-4 px-5 py-3 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-sm font-semibold flex items-center gap-2';
+        box.appendChild(b);
+    }
+    b.innerHTML = '';
+    const icon = document.createElement('i');
+    icon.className = 'fa-solid fa-circle-exclamation flex-shrink-0';
+    const text = document.createElement('span');
+    text.textContent = String(msg);
+    b.appendChild(icon);
+    b.appendChild(text);
+}
+
+// ══════════════════════════════════════════════════════════════════
+//  MAIN
+// ══════════════════════════════════════════════════════════════════
 async function startSpeedTest() {
+    const errBanner = document.getElementById('speedtest-error-banner');
+    if (errBanner) errBanner.remove();
+
     document.getElementById('speedTestBox').classList.add('hidden');
     document.getElementById('resultBox').classList.add('hidden');
     document.getElementById('testingBox').classList.remove('hidden');
@@ -326,49 +648,39 @@ async function startSpeedTest() {
     setPhase('Initializing…', 0);
 
     try {
-        // Step 1 — Ping
         const ping = await measurePing();
         document.getElementById('livePing').textContent = ping;
-        await new Promise(r => setTimeout(r, 400));
+        await new Promise(r => setTimeout(r, 300));
 
-        // Step 2 — Download
         const download = await measureDownload();
-        await new Promise(r => setTimeout(r, 400));
+        await new Promise(r => setTimeout(r, 300));
 
-        // Step 3 — Upload
         const upload = await measureUpload();
 
         setPhase('Saving results…', 99);
         highlightCard(null);
 
-        // Save to backend
         try {
             await fetch(SAVE_URL, {
-                method:  'POST',
+                method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'X-CSRFToken': CSRF_TOKEN },
-                body:    JSON.stringify({ download, upload, ping })
+                body: JSON.stringify({ download, upload, ping })
             });
-        } catch(_) {}  // silent fail
+        } catch (_) {}
 
-        // ── Show results screen
         document.getElementById('testingBox').classList.add('hidden');
         document.getElementById('downloadResult').textContent = download.toFixed(1);
         document.getElementById('uploadResult').textContent   = upload.toFixed(1);
         document.getElementById('pingResult').textContent     = ping;
 
-        const rating  = speedRating(download);
-        const ratingEl = document.getElementById('speedRating');
-        if (ratingEl) {
-            ratingEl.innerHTML = `<i class="fa-solid ${rating.icon} ${rating.color}"></i><span class="text-sm font-semibold text-slate-600 dark:text-slate-300">${rating.label}</span>`;
-        }
+        const r = speedRating(download);
+        const el = document.getElementById('speedRating');
+        if (el) el.innerHTML = '<i class="fa-solid ' + r.icon + ' ' + r.color + '"></i><span class="text-sm font-semibold text-slate-600 dark:text-slate-300">' + r.label + '</span>';
 
         document.getElementById('resultBox').classList.remove('hidden');
-
     } catch (err) {
         console.error('Speed test error:', err);
-        setPhase('❌ Test failed — check your connection', 0);
-        document.getElementById('resultBox').classList.add('hidden');
-        document.getElementById('speedTestBox').classList.remove('hidden');
+        showError(err.message || 'Test failed — check your connection and try again.');
     }
 }
 
@@ -376,6 +688,8 @@ function resetSpeedTest() {
     document.getElementById('resultBox').classList.add('hidden');
     document.getElementById('testingBox').classList.add('hidden');
     document.getElementById('speedTestBox').classList.remove('hidden');
+    const b = document.getElementById('speedtest-error-banner');
+    if (b) b.remove();
     updateGauge(0, 'ping');
     ['livePing','liveDownload','liveUpload'].forEach(id => {
         const el = document.getElementById(id);

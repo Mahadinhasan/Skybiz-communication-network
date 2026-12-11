@@ -7,33 +7,162 @@ from django.http import JsonResponse, HttpResponse
 from django.core.mail import send_mail
 from django.conf import settings
 from twilio.rest import Client
-from .models import Package, ContactMessage, BusinessQuoteRequest, UserProfile, SpeedTestResult, Branch, NewsTicker, FooterLocation, CarouselImage
+from .models import Package, ContactMessage, BusinessQuoteRequest, UserProfile, SpeedTestResult, IPGeoInfo, Branch, NewsTicker, FooterLocation, CarouselImage
 from .forms import AdminLoginForm, AdminRegistrationForm, BranchForm, ImageUploadForm, FooterLocationForm
-from django.db.models import Avg
+from django.db.models import Avg, Count, Q
+from django.db.models.functions import TruncDate
 from datetime import timedelta
 from django.utils import timezone
+import ipaddress
 import logging
-import speedtest
+import math
 from django.views.decorators.csrf import csrf_exempt
 
 # Configure logging
 logger = logging.getLogger(__name__)
 
+MAX_SPEEDTEST_UPLOAD_BYTES = 15 * 1024 * 1024  # 15 MB hard cap against abuse
+
+
+def get_client_ip(request):
+    """Extract and validate the real client IP from headers (works behind proxies/nginx)."""
+    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+    candidate = x_forwarded_for.split(',')[0].strip() if x_forwarded_for else request.META.get('REMOTE_ADDR', '127.0.0.1')
+    try:
+        return str(ipaddress.ip_address(candidate))
+    except ValueError:
+        return '127.0.0.1'
+
+
+def fetch_geo_for_ip(ip):
+    """
+    Return a dict of geolocation data for `ip`.
+    1. Validate IP format and skip private/loopback/reserved addresses.
+    2. Check IPGeoInfo cache (24-hour TTL).
+    3. If missing or stale, query ip-api.com and upsert the cache row.
+    Returns a dict on success, None on failure.
+    """
+    import requests as req
+
+    try:
+        ip_obj = ipaddress.ip_address(str(ip).strip())
+    except ValueError:
+        logger.warning(f'Invalid IP passed to fetch_geo_for_ip: {ip!r}')
+        return None
+
+    ip_str = str(ip_obj)
+    if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_reserved or ip_obj.is_link_local or ip_obj.is_multicast:
+        return {
+            'ip': ip_str, 'country': 'Local Network', 'country_code': 'LO',
+            'region_name': '', 'city': 'Localhost', 'isp': 'Private Network',
+            'org': '', 'asn': '', 'lat': None, 'lon': None, 'timezone': '',
+        }
+
+    # Check cache
+    cached = IPGeoInfo.objects.filter(ip_address=ip_str).first()
+    if cached and not cached.is_stale():
+        return {
+            'ip':          cached.ip_address,
+            'country':     cached.country,
+            'country_code': cached.country_code,
+            'region_name': cached.region_name,
+            'city':        cached.city,
+            'isp':         cached.isp,
+            'org':         cached.org,
+            'asn':         cached.asn,
+            'lat':         cached.latitude,
+            'lon':         cached.longitude,
+            'timezone':    cached.timezone,
+        }
+
+    # Query ip-api.com
+    try:
+        api_url = (
+            f'http://ip-api.com/json/{ip_str}'
+            '?fields=status,message,country,countryCode,regionName,city,'
+            'isp,org,as,lat,lon,timezone,query'
+        )
+        r = req.get(api_url, timeout=6)
+        data = r.json()
+    except Exception as e:
+        logger.warning(f'ip-api.com request failed for {ip_str}: {e}')
+        return None
+
+    if data.get('status') != 'success':
+        logger.warning(f'ip-api.com returned non-success for {ip_str}: {data}')
+        return None
+
+    # Parse ASN (field 'as' looks like 'AS24122 BRACNet Ltd.')
+    as_raw = data.get('as', '')
+    asn_code = as_raw.split(' ')[0] if as_raw else ''
+
+    # Upsert cache
+    IPGeoInfo.objects.update_or_create(
+        ip_address=ip_str,
+        defaults=dict(
+            country=data.get('country', ''),
+            country_code=data.get('countryCode', ''),
+            region_name=data.get('regionName', ''),
+            city=data.get('city', ''),
+            isp=data.get('isp', ''),
+            org=data.get('org', ''),
+            asn=asn_code,
+            latitude=data.get('lat'),
+            longitude=data.get('lon'),
+            timezone=data.get('timezone', ''),
+        )
+    )
+
+    return {
+        'ip':          data.get('query', ip_str),
+        'country':     data.get('country', ''),
+        'country_code': data.get('countryCode', ''),
+        'region_name': data.get('regionName', ''),
+        'city':        data.get('city', ''),
+        'isp':         data.get('isp', ''),
+        'org':         data.get('org', ''),
+        'asn':         asn_code,
+        'lat':         data.get('lat'),
+        'lon':         data.get('lon'),
+        'timezone':    data.get('timezone', ''),
+    }
+
+
+def speedtest_ip_info(request):
+    """
+    API endpoint: GET /speedtest/ip-info/
+    Returns JSON with geolocation info for the requesting client IP.
+    Uses IPGeoInfo model as a 24-hour server-side cache.
+    """
+    client_ip = get_client_ip(request)
+    try:
+        geo = fetch_geo_for_ip(client_ip)
+    except Exception as e:
+        logger.warning(f'Failed to resolve geolocation for {client_ip}: {e}')
+        geo = None
+
+    if geo is None:
+        return JsonResponse({'success': False, 'error': 'Could not fetch geolocation'}, status=502)
+
+    response = JsonResponse({'success': True, **geo})
+    response['Cache-Control'] = 'private, max-age=3600'  # browser cache 1h
+    return response
+
+
 def home(request):
     popular_packages = Package.objects.filter(is_popular=True)[:12]
-    carousel_images = CarouselImage.objects.filter(is_active=True).order_by('-created_at')
-    news_items = NewsTicker.objects.filter(is_active=True).order_by('-created_at')
+    carousel_images = CarouselImage.objects.filter(is_active=True).order_by('-created_at')[:5]
     branches = Branch.objects.filter(is_active=True)
     return render(request, 'home.html', {
         'popular_packages': popular_packages,
         'carousel_images': carousel_images,
-        'news_items': news_items,
         'branches': branches,
     })
 
 def packages(request):
-    residential_packages = Package.objects.filter(package_type='residential')
-    business_packages = Package.objects.filter(package_type='business')
+    all_pkgs = list(Package.objects.all())
+    residential_packages = [p for p in all_pkgs if p.package_type == 'residential']
+    business_packages = [p for p in all_pkgs if p.package_type == 'business']
     return render(request, 'packages.html', {
         'residential_packages': residential_packages,
         'business_packages': business_packages
@@ -107,60 +236,12 @@ def contact(request):
     branches = Branch.objects.filter(is_active=True)
     return render(request, 'contact.html',{'branches': branches})
 
-def speedtest_ping(request):
-    return JsonResponse({'success': True})
-
-def speedtest_download(request):
-    # Return 5MB of dummy data to test download speed
-    chunk = b'x' * (5 * 1024 * 1024)
-    response = HttpResponse(chunk, content_type='application/octet-stream')
-    response['Content-Length'] = len(chunk)
-    response['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
-    return response
-
-@csrf_exempt
-def speedtest_upload(request):
-    if request.method == 'POST':
-        # Consume the upload stream
-        _ = request.body
-        return JsonResponse({'success': True})
-    return JsonResponse({'error': 'Invalid method'}, status=400)
-
-@csrf_exempt
-def speedtest_save(request):
-    if request.method == 'POST':
-        try:
-            import json
-            data = json.loads(request.body)
-            download = float(data.get('download', 0))
-            upload = float(data.get('upload', 0))
-            ping = float(data.get('ping', 0))
-            
-            # Save speed test result to database
-            result = SpeedTestResult.objects.create(
-                user=request.user if request.user.is_authenticated else None,
-                download_speed=download,
-                upload_speed=upload,
-                latency=ping,
-                ip_address=request.META.get('REMOTE_ADDR', 'Unknown')
-            )
-            return JsonResponse({'success': True, 'id': result.id})
-        except Exception as e:
-            logger.error(f"Failed to save speed test results: {e}")
-            return JsonResponse({'success': False, 'error': str(e)}, status=400)
-    return JsonResponse({'error': 'Invalid method'}, status=400)
-
-def speed_test_view(request):
-    return render(request, 'speed_test.html')
-
-def faq(request):
-    return render(request, 'faq.html')
 
 @login_required
 def admin_panel(request):#Admin_panel feature
     if not request.user.is_staff:
         messages.error(request, 'You must be an admin to access this page.')
-        return redirect('admin_panel')
+        return redirect('home')
 
     if request.method == 'POST':
         action = request.POST.get('action')
@@ -183,11 +264,15 @@ def admin_panel(request):#Admin_panel feature
         
         # Add User
         elif action == 'add_user':
-            username = request.POST.get('username')
-            email = request.POST.get('email')
-            password = request.POST.get('password')
-            role = request.POST.get('role', 'superadmin')  # Default to superadmin
+            username = request.POST.get('username', '').strip()
+            email = request.POST.get('email', '').strip()
+            password = request.POST.get('password', '')
+            role = request.POST.get('role', 'user')
             
+            if role == 'superadmin' and not request.user.is_superuser:
+                messages.error(request, 'Only a Super Admin can create Super Admin accounts.')
+                return redirect('admin_panel')
+
             try:
                 if User.objects.filter(username=username).exists():
                     messages.error(request, 'Username already exists.')
@@ -203,20 +288,25 @@ def admin_panel(request):#Admin_panel feature
                     user.save()
                     
                     UserProfile.objects.get_or_create(user=user)
-                    messages.success(request, f'User {username} added successfully as Super Admin.')
+                    label = 'Super Admin' if role == 'superadmin' else 'User'
+                    messages.success(request, f'User {username} added successfully as {label}.')
             except Exception as e:
                 messages.error(request, f'Failed to add user: {str(e)}')
         
         # Edit User
         elif action == 'edit_user':
             user_id = request.POST.get('user_id')
-            username = request.POST.get('username')
-            email = request.POST.get('email')
-            password = request.POST.get('password')
+            username = request.POST.get('username', '').strip()
+            email = request.POST.get('email', '').strip()
+            password = request.POST.get('password', '')
             role = request.POST.get('role')
             
             try:
                 user = User.objects.get(id=user_id)
+                if (user.is_superuser or role == 'superadmin') and not request.user.is_superuser:
+                    messages.error(request, 'Only a Super Admin can modify Super Admin accounts.')
+                    return redirect('admin_panel')
+
                 user.username = username
                 user.email = email
                 if password:
@@ -241,13 +331,19 @@ def admin_panel(request):#Admin_panel feature
             user_id = request.POST.get('user_id')
             try:
                 user = User.objects.get(id=user_id)
+                if user.id == request.user.id:
+                    messages.error(request, 'You cannot delete your own account.')
+                    return redirect('admin_panel')
+                if user.is_superuser and not request.user.is_superuser:
+                    messages.error(request, 'Only a Super Admin can delete Super Admin accounts.')
+                    return redirect('admin_panel')
                 username = user.username
                 user.delete()
                 messages.success(request, f'User {username} deleted successfully.')
             except User.DoesNotExist:
                 messages.error(request, 'User not found.')
             except Exception as e:
-                messages.error(request, f'Delated your account: {str(e)}')    
+                messages.error(request, f'Failed to delete user: {str(e)}')
         
         elif action == 'save_user':
             user_id = request.POST.get('user_id')
@@ -258,13 +354,15 @@ def admin_panel(request):#Admin_panel feature
             try:
                 if user_id:
                     user = User.objects.get(id=user_id)
+                    if user.is_superuser and not request.user.is_superuser:
+                        messages.error(request, 'Only a Super Admin can modify Super Admin accounts.')
+                        return redirect('admin_panel')
                     user.username = username
                     user.email = email
                     if password:
                         user.set_password(password)
                     user.save()
-                    profile = user.userprofile
-                    profile.save()
+                    UserProfile.objects.get_or_create(user=user)
                     messages.success(request, 'User updated successfully.')
                 else:
                     if User.objects.filter(username=username).exists():
@@ -323,15 +421,10 @@ def admin_panel(request):#Admin_panel feature
             except Package.DoesNotExist:
                 messages.error(request, 'Package not found.')
 
-        elif action =='delete_all_messages':
-            if request.method == "POST":
-               action = request.POST.get("action")
-            # ...existing code...
-            if action == "delete_all_messages":
-                   ContactMessage.objects.all().delete()
-                   messages.success(request, "All contact messages have been deleted.")
+        elif action == 'delete_all_messages':
+            ContactMessage.objects.all().delete()
+            messages.success(request, "All contact messages have been deleted.")
             return redirect("admin_panel")
-    # ...existing code...
         
         elif action == 'send_reply':
             message_id = request.POST.get('message_id')
@@ -410,9 +503,7 @@ def admin_panel(request):#Admin_panel feature
                 try:
                     carousel_image = CarouselImage.objects.get(id=carousel_id)
                     if carousel_image.image:
-                        import os
-                        if os.path.isfile(carousel_image.image.path):
-                            os.remove(carousel_image.image.path)
+                        carousel_image.image.delete(save=False)
                     carousel_image.delete()
                     messages.success(request, 'Carousel image deleted successfully.')
                 except CarouselImage.DoesNotExist:
@@ -524,8 +615,8 @@ def admin_panel(request):#Admin_panel feature
     news_items = NewsTicker.objects.all()
     messages_list = ContactMessage.objects.all()
     business_requests = BusinessQuoteRequest.objects.all()
-    speed_test_results = SpeedTestResult.objects.all()
-    carousel_images = CarouselImage.objects.all().order_by('-created_at')
+    speed_test_results = SpeedTestResult.objects.select_related('user').order_by('-timestamp')
+    carousel_images = CarouselImage.objects.select_related('uploaded_by').order_by('-created_at')
     footer_locations = FooterLocation.objects.all().order_by('-created_at')
     branches = Branch.objects.all().order_by('-created_at')
     image_upload_form = ImageUploadForm()
@@ -650,44 +741,56 @@ def admin_dashboard(request):#admin_dashboard feature
     }
 
     if request.user.is_authenticated and request.user.is_staff:
-        total_users = User.objects.count()
-        active_users = User.objects.filter(is_active=True).count()
+        user_stats = User.objects.aggregate(
+            total=Count('id'),
+            active=Count('id', filter=Q(is_active=True)),
+        )
         users_with_packages = UserProfile.objects.filter(package__isnull=False).count()
-        total_packages = Package.objects.count()
-        residential_packages = Package.objects.filter(package_type='residential').count()
-        business_packages = Package.objects.filter(package_type='business').count()
+        pkg_stats = Package.objects.aggregate(
+            total=Count('id'),
+            residential=Count('id', filter=Q(package_type='residential')),
+            business=Count('id', filter=Q(package_type='business')),
+        )
         recent_messages = ContactMessage.objects.order_by('-created_at')[:2]
         recent_business_requests = BusinessQuoteRequest.objects.order_by('-created_at')[:2]
-        recent_speed_tests = SpeedTestResult.objects.order_by('-timestamp')[:2]
-        speed_tests_total = SpeedTestResult.objects.count()
-        avg_download_speed = SpeedTestResult.objects.aggregate(avg_download=Avg('download_speed'))['avg_download'] or 0
-        avg_upload_speed = SpeedTestResult.objects.aggregate(avg_upload=Avg('upload_speed'))['avg_upload'] or 0
-        avg_latency = SpeedTestResult.objects.aggregate(avg_latency=Avg('latency'))['avg_latency'] or 0
+        recent_speed_tests = SpeedTestResult.objects.select_related('user').order_by('-timestamp')[:2]
+        speed_stats = SpeedTestResult.objects.aggregate(
+            total=Count('id'),
+            avg_download=Avg('download_speed'),
+            avg_upload=Avg('upload_speed'),
+            avg_latency=Avg('latency'),
+        )
         today = timezone.now().date()
+        start_day = today - timedelta(days=6)
+        daily_rows = (
+            SpeedTestResult.objects
+            .filter(timestamp__date__gte=start_day, timestamp__date__lte=today)
+            .annotate(day=TruncDate('timestamp'))
+            .values('day')
+            .annotate(avg_download=Avg('download_speed'))
+        )
+        daily_map = {row['day']: round(row['avg_download'] or 0, 2) for row in daily_rows}
         chart_labels = []
         chart_data = []
         for i in range(6, -1, -1):
             day = today - timedelta(days=i)
             chart_labels.append(day.strftime('%Y-%m-%d'))
-            avg_speed = SpeedTestResult.objects.filter(
-                timestamp__date=day
-            ).aggregate(avg_download=Avg('download_speed'))['avg_download'] or 0
-            chart_data.append(round(avg_speed, 2))
+            chart_data.append(daily_map.get(day, 0))
 
         context.update({
-            'total_users': total_users,
-            'active_users': active_users,
+            'total_users': user_stats['total'],
+            'active_users': user_stats['active'],
             'users_with_packages': users_with_packages,
-            'total_packages': total_packages,
-            'residential_packages': residential_packages,
-            'business_packages': business_packages,
+            'total_packages': pkg_stats['total'],
+            'residential_packages': pkg_stats['residential'],
+            'business_packages': pkg_stats['business'],
             'recent_messages': recent_messages,
             'recent_business_requests': recent_business_requests,
             'recent_speed_tests': recent_speed_tests,
-            'speed_tests_total': speed_tests_total,
-            'avg_download_speed': round(avg_download_speed, 2),
-            'avg_upload_speed': round(avg_upload_speed, 2),
-            'avg_latency': round(avg_latency, 2),
+            'speed_tests_total': speed_stats['total'],
+            'avg_download_speed': round(speed_stats['avg_download'] or 0, 2),
+            'avg_upload_speed': round(speed_stats['avg_upload'] or 0, 2),
+            'avg_latency': round(speed_stats['avg_latency'] or 0, 2),
             'chart_labels': chart_labels,
             'chart_data': chart_data,
         })
@@ -708,48 +811,85 @@ def faq(request):
 
 @csrf_exempt
 def speedtest_ping(request):
-    return JsonResponse({'success': True})
+    response = JsonResponse({'success': True, 'ts': str(timezone.now().timestamp())})
+    response['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+    response['Pragma'] = 'no-cache'
+    return response
 
 def speedtest_download(request):
     from django.http import StreamingHttpResponse
-    import time
     import os
-    size = 5 * 1024 * 1024  # 5 MB
-    chunk_size = 64 * 1024  # 64 KB
-    
+    size = 10 * 1024 * 1024  # 10 MB for better accuracy
+    chunk_size = 256 * 1024  # 256 KB chunks — large enough for real throughput measurement
+
     def generate_data():
         total_sent = 0
         while total_sent < size:
-            chunk = os.urandom(chunk_size)
-            yield chunk
-            total_sent += len(chunk)
-            time.sleep(0.005) # Yield every 5ms to simulate realistic streaming throughput
-            
+            remaining = size - total_sent
+            this_chunk = min(chunk_size, remaining)
+            yield os.urandom(this_chunk)
+            total_sent += this_chunk
+
     response = StreamingHttpResponse(generate_data(), content_type='application/octet-stream')
     response['Content-Length'] = size
     response['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    response['Pragma'] = 'no-cache'
+    response['X-Accel-Buffering'] = 'no'  # Disable Nginx buffering if behind a proxy
     return response
 
 @csrf_exempt
 def speedtest_upload(request):
-    return JsonResponse({'success': True, 'received': request.META.get('CONTENT_LENGTH', 0)})
+    if request.method != 'POST':
+        return JsonResponse({'success': False, 'error': 'Invalid method'}, status=405)
+
+    # Consume the upload stream in chunks so the server doesn't reset the TCP
+    # connection mid-upload and so Django's DATA_UPLOAD_MAX_MEMORY_SIZE isn't hit.
+    received = 0
+    chunk_size = 64 * 1024
+    while True:
+        chunk = request.read(chunk_size)
+        if not chunk:
+            break
+        received += len(chunk)
+        if received > MAX_SPEEDTEST_UPLOAD_BYTES:
+            return JsonResponse({'success': False, 'error': 'Payload too large'}, status=413)
+
+    return JsonResponse({'success': True, 'received': received})
 
 @csrf_exempt
 def speedtest_save(request):
+    if request.method != 'POST':
+        return JsonResponse({'success': False, 'error': 'Invalid method'}, status=405)
     import json
     try:
         data = json.loads(request.body)
         download = float(data.get('download', 0))
         upload   = float(data.get('upload', 0))
         ping     = float(data.get('ping', 0))
-        ip = request.META.get('REMOTE_ADDR', '')
+        if not all(math.isfinite(v) and v >= 0 for v in (download, upload, ping)):
+            return JsonResponse({'success': False, 'error': 'Invalid measurement values'}, status=400)
+        client_ip = get_client_ip(request)
         user = request.user if request.user.is_authenticated else None
+        
+        # Try to retrieve geolocation from cache or API
+        try:
+            geo = fetch_geo_for_ip(client_ip)
+        except Exception as geo_err:
+            logger.warning(f'Geo lookup failed during speedtest_save for {client_ip}: {geo_err}')
+            geo = None
+        country = geo.get('country') if geo else None
+        city = geo.get('city') if geo else None
+        isp = geo.get('isp') if geo else None
+
         SpeedTestResult.objects.create(
             user=user,
             download_speed=download,
             upload_speed=upload,
             latency=ping,
-            ip_address=ip,
+            ip_address=client_ip,
+            country=country,
+            city=city,
+            isp=isp,
         )
         return JsonResponse({'success': True})
     except Exception as e:

@@ -306,6 +306,87 @@
                 </div>
             </div>
         </div>
+
+        <!-- IP / Network Info Panel -->
+        <div id="ipInfoPanel" class="bg-white dark:bg-cardBgDark border border-slate-100 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-md p-4 sm:p-6 max-w-3xl mx-auto text-left">
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-brand-500"></i> Your Network Details
+                </h3>
+                <span class="text-[10px] sm:text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 px-2.5 py-1 rounded-full">
+                    Auto-detected
+                </span>
+            </div>
+
+            <!-- Skeleton while loading -->
+            <div id="ipSkeleton" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 animate-pulse">
+                <div class="h-16 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+                <div class="h-16 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+                <div class="h-16 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+                <div class="h-16 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+                <div class="h-16 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+                <div class="h-16 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+            </div>
+
+            <!-- IP Info Grid -->
+            <div id="ipInfo" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 rounded-xl p-3.5">
+                    <span id="ipFlag" class="text-2xl leading-none flex-shrink-0">🌐</span>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">Public IP Address</p>
+                        <p id="ipAddress" class="text-sm font-extrabold text-slate-800 dark:text-white font-mono tracking-wide truncate">—</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 rounded-xl p-3.5">
+                    <span class="w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center text-amber-500 flex-shrink-0">
+                        <i class="fa-solid fa-microchip text-sm"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">Device MAC Address</p>
+                        <p id="deviceMac" class="text-xs font-semibold text-amber-600 dark:text-amber-400 truncate" title="Browsers block direct access to hardware MAC addresses for privacy and security.">Blocked by browser</p>
+                        <p id="deviceInfo" class="text-[10px] text-slate-400 truncate">—</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 rounded-xl p-3.5">
+                    <span class="w-9 h-9 rounded-lg bg-brand-50 dark:bg-brand-900/20 flex items-center justify-center text-brand-500 flex-shrink-0">
+                        <i class="fa-solid fa-earth-asia text-sm"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">Country</p>
+                        <p id="ipCountry" class="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">—</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 rounded-xl p-3.5">
+                    <span class="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 flex items-center justify-center text-indigo-500 flex-shrink-0">
+                        <i class="fa-solid fa-location-dot text-sm"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">Area</p>
+                        <p id="ipArea" class="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">—</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 rounded-xl p-3.5">
+                    <span class="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center text-emerald-500 flex-shrink-0">
+                        <i class="fa-solid fa-tower-broadcast text-sm"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">Provider (ISP)</p>
+                        <p id="ipISP" class="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">—</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 rounded-xl p-3.5">
+                    <span class="w-9 h-9 rounded-lg bg-sky-50 dark:bg-sky-900/20 flex items-center justify-center text-sky-500 flex-shrink-0">
+                        <i class="fa-solid fa-satellite-dish text-sm"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-0.5">Ping</p>
+                        <p id="infoPing" class="text-sm font-extrabold text-slate-800 dark:text-white font-mono tabular-nums">—</p>
+                    </div>
+                </div>
+            </div>
+
+            <p id="ipError" class="hidden text-xs text-slate-400 italic mt-2">Could not fetch IP info — check your connection.</p>
+        </div>
     </div>
 </section>
 
@@ -548,7 +629,120 @@
     // =============================================
     // REAL-TIME BROWSER-BASED SPEED TEST
     // =============================================
-    const maxSpeed = 100; // Reference maximum download/upload speed for dial scaling (Mbps)
+    const CF_DOWNLOAD = 'https://speed.cloudflare.com/__down?bytes=25000000';
+    const CF_UPLOAD   = 'https://speed.cloudflare.com/__up';
+    const CF_PING     = 'https://speed.cloudflare.com/__down?bytes=0';
+    const LOCAL_PING  = "{% url 'speedtest_ping' %}";
+    const LOCAL_DL    = "{% url 'speedtest_download' %}";
+    const LOCAL_UL    = "{% url 'speedtest_upload' %}";
+    const SAVE_URL    = "{% url 'speedtest_save' %}";
+    const IP_INFO_URL = "{% url 'speedtest_ip_info' %}";
+    const IP_PUBLIC_FALLBACK = 'https://ipwho.is/';
+    const MAX_DL_MBPS = 500;
+    const MAX_PING_MS = 300;
+    const DL_TIME_BUDGET_MS = 8000;
+
+    const FLAG = {
+      AF:'🇦🇫',AL:'🇦🇱',DZ:'🇩🇿',AR:'🇦🇷',AU:'🇦🇺',AT:'🇦🇹',AZ:'🇦🇿',BD:'🇧🇩',
+      BE:'🇧🇪',BR:'🇧🇷',CA:'🇨🇦',CN:'🇨🇳',CO:'🇨🇴',HR:'🇭🇷',CZ:'🇨🇿',DK:'🇩🇰',
+      EG:'🇪🇬',FI:'🇫🇮',FR:'🇫🇷',DE:'🇩🇪',GH:'🇬🇭',GR:'🇬🇷',HK:'🇭🇰',HU:'🇭🇺',
+      IN:'🇮🇳',ID:'🇮🇩',IR:'🇮🇷',IQ:'🇮🇶',IE:'🇮🇪',IL:'🇮🇱',IT:'🇮🇹',JP:'🇯🇵',
+      JO:'🇯🇴',KZ:'🇰🇿',KE:'🇰🇪',KR:'🇰🇷',KW:'🇰🇼',LB:'🇱🇧',MY:'🇲🇾',MX:'🇲🇽',
+      MA:'🇲🇦',MM:'🇲🇲',NP:'🇳🇵',NL:'🇳🇱',NZ:'🇳🇿',NG:'🇳🇬',NO:'🇳🇴',PK:'🇵🇰',
+      PH:'🇵🇭',PL:'🇵🇱',PT:'🇵🇹',QA:'🇶🇦',RO:'🇷🇴',RU:'🇷🇺',SA:'🇸🇦',SG:'🇸🇬',
+      ZA:'🇿🇦',ES:'🇪🇸',LK:'🇱🇰',SE:'🇸🇪',CH:'🇨🇭',TW:'🇹🇼',TH:'🇹🇭',TN:'🇹🇳',
+      TR:'🇹🇷',UA:'🇺🇦',AE:'🇦🇪',GB:'🇬🇧',US:'🇺🇸',UZ:'🇺🇿',VN:'🇻🇳',YE:'🇾🇪',
+    };
+
+    function detectDeviceSummary() {
+        const ua = navigator.userAgent || '';
+        let os = 'Unknown OS';
+        if (/Windows NT/i.test(ua)) os = 'Windows';
+        else if (/Android/i.test(ua)) os = 'Android';
+        else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+        else if (/Mac OS X/i.test(ua)) os = 'macOS';
+        else if (/Linux/i.test(ua)) os = 'Linux';
+
+        let browser = 'Browser';
+        if (/Edg\//i.test(ua)) browser = 'Edge';
+        else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+        else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+        else if (/Safari\//i.test(ua)) browser = 'Safari';
+
+        return `${os} · ${browser}`;
+    }
+
+    function setInfoPing(ms) {
+        const el = document.getElementById('infoPing');
+        if (el) el.textContent = ms === null ? '—' : `${Math.round(ms)} ms`;
+    }
+
+    function populateIPPanel(d) {
+        document.getElementById('ipSkeleton').classList.add('hidden');
+        document.getElementById('ipError').classList.add('hidden');
+        document.getElementById('ipInfo').classList.remove('hidden');
+
+        const cc = (d.country_code || '').toUpperCase();
+        document.getElementById('ipFlag').textContent     = FLAG[cc] || '🌐';
+        document.getElementById('ipAddress').textContent  = d.ip || '—';
+        document.getElementById('ipCountry').textContent  = d.country || '—';
+        document.getElementById('ipArea').textContent     = [d.city, d.region_name].filter(Boolean).join(', ') || '—';
+        document.getElementById('ipISP').textContent      = d.isp || d.org || '—';
+        document.getElementById('deviceInfo').textContent = detectDeviceSummary();
+    }
+
+    async function fetchPublicIPFallback() {
+        const res = await fetch(IP_PUBLIC_FALLBACK, { cache: 'no-store' });
+        if (!res.ok) throw new Error('ipwho.is HTTP ' + res.status);
+        const j = await res.json();
+        if (j.success === false) throw new Error(j.message || 'ip lookup failed');
+        return {
+            ip: j.ip,
+            country: j.country,
+            country_code: j.country_code,
+            region_name: j.region,
+            city: j.city,
+            isp: (j.connection && (j.connection.isp || j.connection.org)) || j.isp || '',
+            org: (j.connection && j.connection.org) || '',
+        };
+    }
+
+    async function quickInitialPing() {
+        try {
+            const t0 = performance.now();
+            const res = await fetch(LOCAL_PING + '?r=' + Math.random(), { cache: 'no-store' });
+            if (res.ok) setInfoPing(performance.now() - t0);
+        } catch (_) {}
+    }
+
+    (async function loadIPInfo() {
+        const devEl = document.getElementById('deviceInfo');
+        if (devEl) devEl.textContent = detectDeviceSummary();
+        quickInitialPing();
+        try {
+            const res = await fetch(IP_INFO_URL, { cache: 'no-store' });
+            const d = await res.json();
+            if (d.success && d.country_code && d.country_code !== 'LO') {
+                populateIPPanel(d);
+                return;
+            }
+            try {
+                const pub = await fetchPublicIPFallback();
+                populateIPPanel(pub);
+            } catch (_) {
+                if (d.success) populateIPPanel(d);
+                else throw new Error('fail');
+            }
+        } catch {
+            try {
+                const pub = await fetchPublicIPFallback();
+                populateIPPanel(pub);
+            } catch {
+                document.getElementById('ipSkeleton').classList.add('hidden');
+                document.getElementById('ipError').classList.remove('hidden');
+            }
+        }
+    })();
 
     function updateGauge(val, phase) {
         const speedArc = document.getElementById('speedArc');
@@ -559,16 +753,19 @@
 
         if (!speedArc || !gaugeNeedle || !liveSpeed) return;
 
+        const maxVal = phase === 'ping' ? MAX_PING_MS : MAX_DL_MBPS;
+        const ratio = Math.min(1, Math.max(0, val / maxVal));
+
         // Map speed to gauge angle (-130 to +130 deg)
-        const angle = -130 + Math.min(1, val / maxSpeed) * 260;
+        const angle = -130 + ratio * 260;
         gaugeNeedle.style.transform = `rotate(${angle}deg)`;
 
         // Map speed to stroke-dashoffset (total length is 502, maps from 502 to 120)
-        const offset = 502 - Math.min(1, val / maxSpeed) * 382;
+        const offset = 502 - ratio * 382;
         speedArc.style.strokeDashoffset = offset;
 
         // Update numbers
-        liveSpeed.textContent = val.toFixed(1);
+        liveSpeed.textContent = phase === 'ping' ? Math.round(val) : val.toFixed(1);
 
         if (phase === 'ping') {
             gaugeLabel.textContent = 'Ping';
@@ -582,84 +779,174 @@
         }
     }
 
+    async function singlePing(url) {
+        const t0 = performance.now();
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Ping failed (HTTP ' + res.status + ')');
+        await res.text();
+        return performance.now() - t0;
+    }
+
     async function measurePing() {
-        const times = [];
-        for (let i = 0; i < 5; i++) {
-            const t = Date.now();
-            await fetch("{% url 'speedtest_ping' %}", { cache: 'no-store' });
-            times.push(Date.now() - t);
-            updateGauge(Date.now() - t, 'ping');
-            await new Promise(r => setTimeout(r, 100)); // sleep 100ms
+        let pingTarget = CF_PING;
+        try {
+            await singlePing(pingTarget + '&r=' + Math.random());
+        } catch (_) {
+            pingTarget = LOCAL_PING;
         }
-        return Math.round(times.reduce((a, b) => a + b) / times.length);
+
+        const times = [];
+        const total = 6;
+        for (let i = 0; i < total; i++) {
+            const sep = pingTarget.includes('?') ? '&' : '?';
+            const rtt = await singlePing(pingTarget + sep + 'r=' + Math.random());
+            times.push(rtt);
+            const rounded = Math.round(rtt);
+            updateGauge(rtt, 'ping');
+            document.getElementById('livePing').textContent = rounded;
+            setInfoPing(rounded);
+            setPhase(`Measuring latency… (${i + 1}/${total})`, 4 + i * 2.5);
+            await new Promise(r => setTimeout(r, 120));
+        }
+        times.sort((a, b) => a - b);
+        const trimmed = times.length >= 5 ? times.slice(1, -1) : times;
+        const avgPing = Math.round(trimmed.reduce((a, b) => a + b, 0) / trimmed.length);
+        setInfoPing(avgPing);
+        return avgPing;
+    }
+
+    async function streamDownload(url, sourceLabel, fallbackBytes, onProgress) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), DL_TIME_BUDGET_MS);
+        const startTime = performance.now();
+        let loaded = 0;
+        let smoothedMbps = 0;
+        let windowStart = startTime;
+        let windowBytes = 0;
+
+        try {
+            const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+            if (!response.ok) throw new Error(sourceLabel + ' HTTP ' + response.status);
+            const contentLength = parseInt(response.headers.get('Content-Length') || String(fallbackBytes), 10);
+
+            if (response.body && typeof response.body.getReader === 'function') {
+                const reader = response.body.getReader();
+                let lastTick = 0;
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    loaded += value.length;
+                    windowBytes += value.length;
+
+                    const now = performance.now();
+                    const winSec = (now - windowStart) / 1000;
+                    const elapsed = (now - startTime) / 1000;
+
+                    if (winSec >= 0.12 && now - lastTick >= 80) {
+                        lastTick = now;
+                        const instMbps = (windowBytes * 8) / (winSec * 1e6);
+                        smoothedMbps = smoothedMbps === 0 ? instMbps : (smoothedMbps * 0.6 + instMbps * 0.4);
+                        windowStart = now;
+                        windowBytes = 0;
+
+                        const timePct = Math.min(100, (elapsed / (DL_TIME_BUDGET_MS / 1000)) * 100);
+                        const sizePct = Math.min(100, (loaded / contentLength) * 100);
+                        onProgress(smoothedMbps, Math.round(Math.max(timePct, sizePct)), sourceLabel);
+                    }
+                }
+            } else {
+                const blob = await response.blob();
+                loaded = blob.size;
+            }
+        } catch (err) {
+            if (err.name !== 'AbortError' || loaded <= 0) throw err;
+        } finally {
+            clearTimeout(timer);
+        }
+
+        if (loaded <= 0) throw new Error(sourceLabel + ' returned empty data');
+        const totalElapsed = Math.max((performance.now() - startTime) / 1000, 0.001);
+        const finalMbps = parseFloat(((loaded * 8) / (totalElapsed * 1e6)).toFixed(2));
+        onProgress(finalMbps, 100, sourceLabel);
+        return finalMbps;
     }
 
     async function measureDownload(onProgress) {
-        const startTime = Date.now();
-        let loaded = 0;
-
-        // Download 5MB dummy payload
-        const response = await fetch("{% url 'speedtest_download' %}?t=" + Date.now(), { cache: 'no-store' });
-        const reader = response.body.getReader();
-        const contentLength = parseInt(response.headers.get('Content-Length') || '5242880');
-
-        while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            loaded += value.length;
-            const elapsed = (Date.now() - startTime) / 1000;
-            if (elapsed > 0) {
-                const speedMbps = ((loaded * 8) / (elapsed * 1e6));
-                const pct = Math.min(100, Math.round((loaded / contentLength) * 100));
-                onProgress(speedMbps, pct);
-            }
+        try {
+            return await streamDownload(CF_DOWNLOAD + '&r=' + Math.random(), 'Cloudflare CDN', 25000000, onProgress);
+        } catch (cfErr) {
+            console.warn('Home speedtest CDN download failed, falling back to local server:', cfErr);
+            setPhase('CDN unavailable — switching to local server…', 25);
+            return await streamDownload(LOCAL_DL + '?r=' + Math.random(), 'local server', 10485760, onProgress);
         }
-
-        const totalElapsed = (Date.now() - startTime) / 1000;
-        return parseFloat(((loaded * 8) / (totalElapsed * 1e6)).toFixed(2));
     }
 
-    async function measureUpload(onProgress) {
-        const dataSize = 3 * 1024 * 1024; // 3 MB upload payload
-        const data = new Uint8Array(dataSize);
-        // Random-fill in chunks of 65536 bytes to comply with Web Crypto API constraints and maximize performance
-        const chunkSize = 65536;
-        for (let i = 0; i < dataSize; i += chunkSize) {
-            const slice = data.subarray(i, i + chunkSize);
-            crypto.getRandomValues(slice);
-        }
-
-        return new Promise((resolve) => {
+    function sendUploadXHR(url, data, label, includeCsrf, onProgress) {
+        return new Promise((resolve, reject) => {
             const xhr = new XMLHttpRequest();
-            const startTime = Date.now();
+            const startTime = performance.now();
+            let lastTime = startTime;
+            let lastLoaded = 0;
+            let smoothedMbps = 0;
 
             xhr.upload.addEventListener('progress', (e) => {
-                if (e.lengthComputable) {
-                    const elapsed = (Date.now() - startTime) / 1000;
-                    const speed = elapsed > 0 ? ((e.loaded * 8) / (elapsed * 1e6)) : 0;
+                if (!e.lengthComputable) return;
+                const now = performance.now();
+                const dt = (now - lastTime) / 1000;
+                if (dt >= 0.08) {
+                    const instMbps = ((e.loaded - lastLoaded) * 8) / (dt * 1e6);
+                    smoothedMbps = smoothedMbps === 0 ? instMbps : (smoothedMbps * 0.6 + instMbps * 0.4);
+                    lastTime = now;
+                    lastLoaded = e.loaded;
                     const pct = Math.round((e.loaded / e.total) * 100);
-                    onProgress(speed, pct);
+                    onProgress(smoothedMbps, pct, label);
                 }
             });
 
             xhr.onload = () => {
-                const totalElapsed = (Date.now() - startTime) / 1000;
-                const speed = parseFloat(((dataSize * 8) / (totalElapsed * 1e6)).toFixed(2));
-                resolve(speed);
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    const totalElapsed = Math.max((performance.now() - startTime) / 1000, 0.001);
+                    const speed = parseFloat(((data.byteLength * 8) / (totalElapsed * 1e6)).toFixed(2));
+                    onProgress(speed, 100, label);
+                    resolve(speed);
+                } else {
+                    reject(new Error(`Upload failed (HTTP ${xhr.status})`));
+                }
             };
-            xhr.onerror = () => resolve(0);
+            xhr.onerror = () => reject(new Error(`Upload network error (${label})`));
+            xhr.ontimeout = () => reject(new Error(`Upload timed out (${label})`));
+            xhr.timeout = 30000;
 
-            xhr.open('POST', "{% url 'speedtest_upload' %}");
-            xhr.setRequestHeader('X-CSRFToken', '{{ csrf_token }}');
+            xhr.open('POST', url);
+            xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+            if (includeCsrf) xhr.setRequestHeader('X-CSRFToken', '{{ csrf_token }}');
             xhr.send(data.buffer);
         });
+    }
+
+    async function measureUpload(onProgress) {
+        const dataSize = 2 * 1024 * 1024; // 2 MB upload payload
+        const data = new Uint8Array(dataSize);
+        const chunkSize = 65536;
+        for (let i = 0; i < dataSize; i += chunkSize) {
+            const slice = data.subarray(i, Math.min(i + chunkSize, dataSize));
+            crypto.getRandomValues(slice);
+        }
+
+        try {
+            return await sendUploadXHR(CF_UPLOAD, data, 'Cloudflare CDN', false, onProgress);
+        } catch (cfErr) {
+            console.warn('Home speedtest CDN upload failed, falling back to local server:', cfErr);
+            setPhase('CDN unavailable — uploading to local server…', 70);
+            return await sendUploadXHR(LOCAL_UL, data, 'local server', true, onProgress);
+        }
     }
 
     function setPhase(label, pct) {
         const phaseEl = document.getElementById('phaseLabel');
         const fillEl = document.getElementById('progressFill');
         if (phaseEl) phaseEl.textContent = label;
-        if (fillEl) fillEl.style.width = pct + '%';
+        if (fillEl) fillEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
     }
 
     async function startSpeedTest() {
@@ -667,50 +954,57 @@
         document.getElementById('resultBox').classList.add('hidden');
         document.getElementById('testingBox').classList.remove('hidden');
 
-        // Reset card highlight borders
+        // Reset live values & card highlight borders
+        ['livePing', 'liveDownload', 'liveUpload'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = '—';
+        });
         ['card-ping', 'card-download', 'card-upload'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.className = "bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-850 p-4 rounded-2xl relative";
         });
+        updateGauge(0, 'ping');
 
         try {
             // PING
-            setPhase('Measuring latency...', 10);
+            setPhase('Measuring latency...', 5);
             document.getElementById('card-ping').classList.add('border-brand-500', 'ring-2', 'ring-brand-500/10');
             const ping = await measurePing();
             document.getElementById('livePing').textContent = ping;
-            await new Promise(r => setTimeout(r, 500));
+            await new Promise(r => setTimeout(r, 300));
 
             // DOWNLOAD
-            setPhase('Measuring download speed...', 25);
+            setPhase('Connecting to Cloudflare CDN...', 20);
             document.getElementById('card-ping').classList.remove('border-brand-500', 'ring-2');
             document.getElementById('card-download').classList.add('border-brand-500', 'ring-2', 'ring-brand-500/10');
-            const download = await measureDownload((speed, pct) => {
+            const download = await measureDownload((speed, pct, source) => {
                 updateGauge(speed, 'download');
                 document.getElementById('liveDownload').textContent = speed.toFixed(1);
-                setPhase(`Downloading data... ${pct}%`, 25 + pct * 0.45);
+                setPhase(`Downloading from ${source}... ${pct}%`, 20 + pct * 0.45);
             });
-            await new Promise(r => setTimeout(r, 500));
+            await new Promise(r => setTimeout(r, 300));
 
             // UPLOAD
-            setPhase('Measuring upload speed...', 70);
+            setPhase('Generating upload payload...', 68);
             document.getElementById('card-download').classList.remove('border-brand-500', 'ring-2');
             document.getElementById('card-upload').classList.add('border-brand-500', 'ring-2', 'ring-brand-500/10');
-            const upload = await measureUpload((speed, pct) => {
+            const upload = await measureUpload((speed, pct, source) => {
                 updateGauge(speed, 'upload');
                 document.getElementById('liveUpload').textContent = speed.toFixed(1);
-                setPhase(`Uploading data... ${pct}%`, 70 + pct * 0.28);
+                setPhase(`Uploading to ${source}... ${pct}%`, 68 + pct * 0.28);
             });
 
             setPhase('Finalizing & saving results...', 99);
             document.getElementById('card-upload').classList.remove('border-brand-500', 'ring-2');
 
-            // Save result
-            await fetch("{% url 'speedtest_save' %}", {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
-                body: JSON.stringify({ download, upload, ping })
-            });
+            // Save result without breaking results display if save fails
+            try {
+                await fetch(SAVE_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+                    body: JSON.stringify({ download, upload, ping })
+                });
+            } catch (_) {}
 
             // Show Results screen
             document.getElementById('testingBox').classList.add('hidden');
@@ -718,7 +1012,7 @@
             document.getElementById('uploadResult').textContent = upload.toFixed(1);
             document.getElementById('pingResult').textContent = ping;
             document.getElementById('serverInfo').innerHTML =
-                `<i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i> Test complete — results saved to account`;
+                `<i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i> Test complete — real-time speed measured`;
             document.getElementById('resultBox').classList.remove('hidden');
 
         } catch (err) {
@@ -732,6 +1026,11 @@
         document.getElementById('resultBox').classList.add('hidden');
         document.getElementById('testingBox').classList.add('hidden');
         document.getElementById('speedTestBox').classList.remove('hidden');
+        updateGauge(0, 'ping');
+        ['livePing', 'liveDownload', 'liveUpload'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = '—';
+        });
     }
 </script>
 {% endblock scripts %}

@@ -75,6 +75,8 @@ class ImageUploadForm(forms.ModelForm):
             allowed_extensions = ['.jpeg', '.jpg', '.png']
             if extension not in allowed_extensions:
                 raise forms.ValidationError("Only JPEG, JPG, and PNG files are allowed.")
+            if image.size > 5 * 1024 * 1024:
+                raise forms.ValidationError("Image file size exceeds the 5MB limit.")
         return image
 
 class BranchForm(forms.ModelForm):
@@ -145,4 +147,4 @@ class FooterLocationForm(forms.ModelForm):
             'is_active': forms.CheckboxInput(attrs={
                 'class': 'h-4 w-4 text-primary dark:text-secondary'
             }),
-        }
+        }
